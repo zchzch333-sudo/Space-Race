@@ -10,6 +10,7 @@ public class PlayerBehavior : MonoBehaviour
     private Vector3 screenPosition;
     private float moveSpeed = 2;
     public GameObject powerup;
+    public GameManager gameManager;
 
     AudioSource MyCdPlayer;
     
@@ -53,6 +54,8 @@ public class PlayerBehavior : MonoBehaviour
         transform.position = playerPosition;
         if (screenPosition.y >= 1)
         {
+            gameManager.score += 1;
+            gameManager.ResetHazards();
             transform.position = startPosition;
             moveSpeed = 2;
             powerup.SetActive(true);
@@ -75,5 +78,11 @@ public class PlayerBehavior : MonoBehaviour
             moveSpeed = 2;
             powerup.SetActive(true); 
         }
+    }
+    public void ResetPlayer()
+    {
+        transform.position = startPosition;
+        moveSpeed = 2;
+        powerup.SetActive(true);
     }
 }
