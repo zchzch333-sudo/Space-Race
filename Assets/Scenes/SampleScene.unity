@@ -2073,11 +2073,7 @@ MonoBehaviour:
   player: {fileID: 1303898895}
   powerupEaten: 0
   gameManager: {fileID: 2039109801}
-<<<<<<< HEAD
-  targetPosition: {x: 0, y: 0, z: 0}
-=======
   isJumped: 0
->>>>>>> 7d2e90a1be66cda03029811f41d5959e3c7aad06
 --- !u!1 &1381232357
 GameObject:
   m_ObjectHideFlags: 0

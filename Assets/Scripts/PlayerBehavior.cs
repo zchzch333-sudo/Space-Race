@@ -15,11 +15,7 @@ public class PlayerBehavior : MonoBehaviour
     public GameObject player;
     public float powerupEaten;
     public GameManager gameManager;
-<<<<<<< HEAD
-    public Vector3 targetPosition;
-=======
     public bool isJumped = false;
->>>>>>> 7d2e90a1be66cda03029811f41d5959e3c7aad06
 
     AudioSource MyCdPlayer;
     
