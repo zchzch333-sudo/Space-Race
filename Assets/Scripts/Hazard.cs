@@ -46,7 +46,7 @@ public class Hazard : MonoBehaviour
 
     void FollowPlayer()
     {
-        if (Vector3.Distance(transform.position, player.position) < 3)
+        if (Vector3.Distance(transform.position, player.position) < 10)
         {
             following = true;
         }
@@ -56,7 +56,7 @@ public class Hazard : MonoBehaviour
             transform.position = Vector3.MoveTowards(
                 transform.position, player.position, 2 * Time.deltaTime);
 
-            if (Vector3.Distance(transform.position, player.position) > 4)
+            if (Vector3.Distance(transform.position, player.position) > 15)
             {
                 Respawn();
             }

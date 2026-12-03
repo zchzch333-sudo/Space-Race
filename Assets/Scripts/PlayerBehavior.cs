@@ -8,6 +8,8 @@ public class PlayerBehavior : MonoBehaviour
     private InputAction leftButton;
     private InputAction rightButton;
     private InputAction spaceButton;
+    private InputAction pushButton;
+
     private Vector3 startPosition;
     private Vector3 screenPosition;
     private float moveSpeed = 4;
@@ -15,6 +17,9 @@ public class PlayerBehavior : MonoBehaviour
     public GameObject player;
     public float powerupEaten;
     public GameManager gameManager;
+    public float pushForce = 20;
+    public float pushDistance = 2;
+    public float pushRadius = 1.5f;
     public bool isJumped = false;
 
     AudioSource MyCdPlayer;
@@ -27,6 +32,7 @@ public class PlayerBehavior : MonoBehaviour
         leftButton = InputSystem.actions.FindAction("left");
         rightButton = InputSystem.actions.FindAction("right");
         spaceButton = InputSystem.actions.FindAction("jump");
+        pushButton = InputSystem.actions.FindAction("push");
         isJumped = false;
 
 
@@ -68,6 +74,15 @@ public class PlayerBehavior : MonoBehaviour
         {
             GetComponent<Rigidbody>().AddForce(Vector3.up * 10, ForceMode.Impulse);
             isJumped = true;
+        }
+        if (pushButton.WasPressedThisFrame())
+        {
+            if (Physics.SphereCast(transform.position, 0.4f, transform.forward, out RaycastHit hit, pushDistance, ~0, QueryTriggerInteraction.Ignore))            {
+                if (hit.rigidbody)
+                {
+                    hit.rigidbody.AddForce(transform.forward * pushForce, ForceMode.Impulse);
+                }
+            }
         }
     }
     void OnTriggerEnter(Collider other)

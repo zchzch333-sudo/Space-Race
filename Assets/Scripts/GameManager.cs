@@ -27,7 +27,6 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        SpawnHazards();
 
         startMenu.SetActive(true);
         gameCanvas.SetActive(false);
@@ -35,7 +34,7 @@ public class GameManager : MonoBehaviour
         gameObjects.SetActive(false);
 
 
-        for (int i = 0; i < 5; i++)
+        //for (int i = 0; i < 5; i++)
         {
             Vector3 newPosition = Vector3.zero;
             newPosition.x = Random.Range(-19.5f, 19.5f);
@@ -76,24 +75,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void SpawnHazards()
-    {
-        for (int i = 0; i < hazards.Length; i++)
-        {
-            hazards[i] = Instantiate(hazards[i]);
-            hazards[i].GetComponent<Hazard>().player = player;
-            hazards[i].SetActive(true);
-            hazards[i].transform.SetParent(gameObjects.transform);
-        }
-    }
 
-    public void ResetHazards()
-    {
-        for (int i = 0; i < hazards.Length; i++)
-        {
-            hazards[i].GetComponent<Hazard>().ResetFollowing();
-        }
-    }
 
     public void StartGame()
     {
