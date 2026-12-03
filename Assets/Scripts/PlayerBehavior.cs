@@ -32,40 +32,36 @@ public class PlayerBehavior : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+<<<<<<< Updated upstream
         Vector3 screenPosition = Camera.main.WorldToViewportPoint(transform.position);
         Vector3 playerPosition = transform.position;
+=======
+        transform.Rotate(0, Mouse.current.delta.ReadValue().x * 0.2f, 0);
+
+>>>>>>> Stashed changes
         if (gameManager.powerupEaten >= 5)
         {
-            transform.localScale *= 2;
+            transform.localScale = Vector3.one * 2;
         }
-        if (upButton.IsPressed() && screenPosition.y < 1)
+
+        if (upButton.IsPressed())
         {
-            playerPosition.z += moveSpeed * Time.deltaTime;
-            Debug.Log("Go up");
+            transform.position += transform.forward * moveSpeed * Time.deltaTime;
         }
-        if (downButton.IsPressed() && screenPosition.y > 0)
+
+        if (downButton.IsPressed())
         {
-            playerPosition.z -= moveSpeed * Time.deltaTime;
-            Debug.Log("Go down");
+            transform.position -= transform.forward * moveSpeed * Time.deltaTime;
         }
-        if (leftButton.IsPressed() && screenPosition.x > 0)
+
+        if (leftButton.IsPressed())
         {
-            playerPosition.x -= moveSpeed * Time.deltaTime;
-            Debug.Log("Go left");
+            transform.position -= transform.right * moveSpeed * Time.deltaTime;
         }
-        if (rightButton.IsPressed() && screenPosition.x < 1)
+
+        if (rightButton.IsPressed())
         {
-            playerPosition.x += moveSpeed * Time.deltaTime;
-            Debug.Log("Go right");
-        }
-        transform.position = playerPosition;
-        if (screenPosition.y >= 1)
-        {
-            gameManager.score += 1;
-            gameManager.ResetHazards();
-            transform.position = startPosition;
-            moveSpeed = 2;
-            powerup.SetActive(true);
+            transform.position += transform.right * moveSpeed * Time.deltaTime;
         }
     }
     void OnTriggerEnter(Collider other)
@@ -92,4 +88,12 @@ public class PlayerBehavior : MonoBehaviour
         moveSpeed = 2;
         powerup.SetActive(true);
     }
+<<<<<<< Updated upstream
+=======
+    void LateUpdate()
+    {
+        Camera.main.transform.position = transform.position + transform.rotation * new Vector3(0, 4, -7);
+        Camera.main.transform.LookAt(transform.position);
+    }
+>>>>>>> Stashed changes
 }
