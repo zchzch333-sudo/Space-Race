@@ -18,6 +18,8 @@ public class GameManager : MonoBehaviour
     public TMP_Text scoreText;
 
     public int score = 0;
+    public int powerupEaten = 0;
+
     private int highestScore = 0;
     public float timer = 30;
 
@@ -47,10 +49,12 @@ public class GameManager : MonoBehaviour
 
         if (isPlaying == true)
         {
+            
             timer -= Time.deltaTime;
 
             scoreText.text = "Score: " + score
-                + "\nTime: " + Mathf.CeilToInt(timer);
+                + "\nTime: " + Mathf.CeilToInt(timer)
+                + "\nPowerUp: " + powerupEaten;
 
             if (timer <= 0)
             {

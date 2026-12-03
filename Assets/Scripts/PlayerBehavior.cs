@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 public class PlayerBehavior : MonoBehaviour
 {
     private InputAction upButton;
@@ -8,8 +9,10 @@ public class PlayerBehavior : MonoBehaviour
     private InputAction rightButton;
     private Vector3 startPosition;
     private Vector3 screenPosition;
-    private float moveSpeed = 2;
+    private float moveSpeed = 4;
     public GameObject powerup;
+    public GameObject player;
+    public float powerupEaten;
     public GameManager gameManager;
 
     AudioSource MyCdPlayer;
@@ -31,14 +34,18 @@ public class PlayerBehavior : MonoBehaviour
     {
         Vector3 screenPosition = Camera.main.WorldToViewportPoint(transform.position);
         Vector3 playerPosition = transform.position;
+        if (gameManager.powerupEaten >= 5)
+        {
+            transform.localScale *= 2;
+        }
         if (upButton.IsPressed() && screenPosition.y < 1)
         {
-            playerPosition.y += moveSpeed * Time.deltaTime;
+            playerPosition.z += moveSpeed * Time.deltaTime;
             Debug.Log("Go up");
         }
         if (downButton.IsPressed() && screenPosition.y > 0)
         {
-            playerPosition.y -= moveSpeed * Time.deltaTime;
+            playerPosition.z -= moveSpeed * Time.deltaTime;
             Debug.Log("Go down");
         }
         if (leftButton.IsPressed() && screenPosition.x > 0)
@@ -63,11 +70,11 @@ public class PlayerBehavior : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log(other.gameObject.name);
-        if (other.gameObject.name == "PowerUp")
+        if (other.gameObject.CompareTag("Powerup"))
         {
-            moveSpeed = 4;
+            moveSpeed += 6;
             powerup = other.gameObject;
+            gameManager.powerupEaten += 1;
             other.gameObject.SetActive(false);
         }
         else
