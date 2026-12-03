@@ -34,6 +34,8 @@ public class PlayerBehavior : MonoBehaviour
     {
         Vector3 screenPosition = Camera.main.WorldToViewportPoint(transform.position);
         Vector3 playerPosition = transform.position;
+        Vector3 mouse = Camera.main.ScreenToWorldPoint(new Vector3(Mouse.current.position.ReadValue().x, Mouse.current.position.ReadValue().y, Camera.main.WorldToScreenPoint(transform.position).z));
+        transform.LookAt(new Vector3(mouse.x, transform.position.y, mouse.z));
         if (gameManager.powerupEaten >= 5)
         {
             transform.localScale *= 2;
@@ -91,5 +93,9 @@ public class PlayerBehavior : MonoBehaviour
         transform.position = startPosition;
         moveSpeed = 2;
         powerup.SetActive(true);
+    }
+    void LateUpdate()
+    {
+        Camera.main.transform.position = transform.position + new Vector3(0, 4, -7);
     }
 }
