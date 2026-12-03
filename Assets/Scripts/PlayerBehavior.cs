@@ -7,6 +7,7 @@ public class PlayerBehavior : MonoBehaviour
     private InputAction downButton;
     private InputAction leftButton;
     private InputAction rightButton;
+    private InputAction spaceButton;
     private Vector3 startPosition;
     private Vector3 screenPosition;
     private float moveSpeed = 4;
@@ -14,6 +15,7 @@ public class PlayerBehavior : MonoBehaviour
     public GameObject player;
     public float powerupEaten;
     public GameManager gameManager;
+    public bool isJumped = false;
 
     AudioSource MyCdPlayer;
     
@@ -24,6 +26,9 @@ public class PlayerBehavior : MonoBehaviour
         downButton = InputSystem.actions.FindAction("down"); 
         leftButton = InputSystem.actions.FindAction("left");
         rightButton = InputSystem.actions.FindAction("right");
+        spaceButton = InputSystem.actions.FindAction("jump");
+        isJumped = false;
+
 
         MyCdPlayer = GetComponent<AudioSource>();
         startPosition = transform.position;
@@ -32,7 +37,7 @@ public class PlayerBehavior : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.Rotate(0, Mouse.current.delta.ReadValue().x * 0.2f, 0);
+        transform.Rotate(0, Mouse.current.delta.ReadValue().x * 0.5f, 0);
 
         if (gameManager.powerupEaten >= 5)
         {
@@ -58,12 +63,18 @@ public class PlayerBehavior : MonoBehaviour
         {
             transform.position += transform.right * moveSpeed * Time.deltaTime;
         }
+
+        if (spaceButton.WasPressedThisFrame() && !isJumped)
+        {
+            GetComponent<Rigidbody>().AddForce(Vector3.up * 10, ForceMode.Impulse);
+            isJumped = true;
+        }
     }
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Powerup"))
         {
-            moveSpeed += 6;
+            moveSpeed += 3;
             powerup = other.gameObject;
             gameManager.powerupEaten += 1;
             other.gameObject.SetActive(false);
@@ -77,6 +88,19 @@ public class PlayerBehavior : MonoBehaviour
             powerup.SetActive(true); 
         }
     }
+    void OnCollisionEnter(Collision other)
+    {
+        if (other.gameObject.CompareTag("Floor"))
+        {
+            isJumped = false;
+        }
+
+        if (other.gameObject.CompareTag("FallenDeath"))
+        {
+            ResetPlayer();
+        }
+    }
+    
     public void ResetPlayer()
     {
         transform.position = startPosition;
