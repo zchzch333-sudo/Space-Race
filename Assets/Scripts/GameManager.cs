@@ -11,6 +11,8 @@ public class GameManager : MonoBehaviour
     public GameObject gameCanvas;
     public GameObject gameOver;
     public GameObject gameObjects;
+    public GameObject powerUp;
+    public Transform[] powerupSpawns;
     public bool isPlaying = false;
 
     public TMP_Text recentScore;
@@ -31,6 +33,17 @@ public class GameManager : MonoBehaviour
         gameCanvas.SetActive(false);
         gameOver.SetActive(false);
         gameObjects.SetActive(false);
+
+
+        for (int i = 0; i < 5; i++)
+        {
+            Vector3 newPosition = Vector3.zero;
+            newPosition.x = Random.Range(-19.5f, 19.5f);
+            newPosition.y = newPosition.y = player.position.y; 
+            GameObject newPowerup = Instantiate(powerUp, newPosition, Quaternion.identity);
+          
+           
+        }
     }
 
     void Update()

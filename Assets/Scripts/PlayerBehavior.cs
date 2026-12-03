@@ -14,6 +14,7 @@ public class PlayerBehavior : MonoBehaviour
     public GameObject player;
     public float powerupEaten;
     public GameManager gameManager;
+    public Vector3 targetPosition;
 
     AudioSource MyCdPlayer;
     
